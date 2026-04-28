@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Text Replace All</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Chrome Extension</p>
+        <h1>Text Replace All</h1>
+        <p class="summary">Find and replace inside the focused field, specific picked areas, or every editable target on the page.</p>
+      </header>
+
+      <section class="panel status-panel">
+        <div>
+          <p class="panel-label">Page state</p>
+          <p id="page-state-text" class="status-copy">Looking for editable areas…</p>
+        </div>
+        <div class="status-grid">
+          <article>
+            <span class="status-value" id="focused-count">0</span>
+            <span class="status-label">Focused</span>
+          </article>
+          <article>
+            <span class="status-value" id="picked-count">0</span>
+            <span class="status-label">Picked</span>
+          </article>
+          <article>
+            <span class="status-value" id="editable-count">0</span>
+            <span class="status-label">Editable</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel form-panel">
+        <label class="field">
+          <span>Find</span>
+          <textarea id="find-text" rows="3" placeholder="Text or regex to find"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Replace with</span>
+          <textarea id="replace-text" rows="3" placeholder="Replacement text"></textarea>
+        </label>
+
+        <fieldset class="scope-set">
+          <legend>Scope</legend>
+          <label class="scope-option" id="scope-focused-card">
+            <input type="radio" name="scope" value="focused" id="scope-focused">
+            <span>Focused field</span>
+            <small id="scope-focused-copy">Use the last focused editable target.</small>
+          </label>
+          <label class="scope-option" id="scope-selected-card">
+            <input type="radio" name="scope" value="selected" id="scope-selected">
+            <span>Picked areas</span>
+            <small id="scope-selected-copy">Use only the areas you highlighted.</small>
+          </label>
+          <label class="scope-option" id="scope-all-card">
+            <input type="radio" name="scope" value="all" id="scope-all">
+            <span>All editables</span>
+            <small>Run across every editable field on the page.</small>
+          </label>
+        </fieldset>
+
+        <div class="toggle-row">
+          <label class="toggle">
+            <input type="checkbox" id="match-case">
+            <span>Match case</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="use-regex">
+            <span>Regex</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel action-panel">
+        <div class="button-row">
+          <button type="button" class="ghost-button" id="pick-areas">Pick areas on page</button>
+          <button type="button" class="ghost-button" id="clear-picked">Clear picked</button>
+        </div>
+        <div class="button-row">
+          <button type="button" class="soft-button" id="preview">Preview matches</button>
+          <button type="button" class="primary-button" id="replace-all">Replace all</button>
+        </div>
+      </section>
+
+      <section class="panel result-panel">
+        <p class="panel-label">Result</p>
+        <p id="result-text" class="result-copy">Preview to inspect matches before replacing.</p>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Text Replace All Demo</title>
+    <style>
+      :root {
+        --ink: #1e1e1c;
+        --paper: #f9f6ee;
+        --paper-strong: #fffdf7;
+        --accent: #b65b27;
+        --accent-soft: rgba(182, 91, 39, 0.14);
+        --teal: #0f766e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(243, 191, 109, 0.3), transparent 34%),
+          radial-gradient(circle at bottom right, rgba(72, 187, 176, 0.22), transparent 36%),
+          linear-gradient(180deg, #fffdf8, var(--paper));
+      }
+
+      main {
+        width: min(980px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 48px 0 64px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(34px, 5vw, 56px);
+        line-height: 0.95;
+      }
+
+      p.lead {
+        max-width: 720px;
+        color: rgba(30, 30, 28, 0.74);
+        line-height: 1.6;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+        margin-top: 28px;
+      }
+
+      section {
+        background: rgba(255, 255, 255, 0.74);
+        border: 1px solid rgba(30, 30, 28, 0.08);
+        border-radius: 22px;
+        padding: 18px;
+        box-shadow: 0 24px 40px rgba(38, 23, 7, 0.08);
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+
+      .eyebrow {
+        margin: 0 0 6px;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      textarea,
+      input,
+      [contenteditable] {
+        width: 100%;
+        margin-top: 12px;
+        border: 1px solid rgba(30, 30, 28, 0.12);
+        border-radius: 16px;
+        padding: 14px;
+        background: var(--paper-strong);
+        color: var(--ink);
+        font: inherit;
+        line-height: 1.45;
+      }
+
+      textarea {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      [contenteditable] {
+        min-height: 160px;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="tag">Demo page</span>
+      <h1>Text Replace All</h1>
+      <p class="lead">Use this page to test focused replace, picked-area replace, or a full-page replace across textareas, text inputs, and contenteditable regions.</p>
+
+      <div class="grid">
+        <section>
+          <p class="eyebrow">Textarea</p>
+          <h2>Release notes draft</h2>
+          <textarea id="notes-area" placeholder="Write release notes here">alpha ships on Friday.
+alpha also appears in the changelog.
+Keep alpha in the public notes until launch.</textarea>
+        </section>
+
+        <section>
+          <p class="eyebrow">Textarea</p>
+          <h2>Support macro</h2>
+          <textarea id="support-area" placeholder="Write a support response">Hello team,
+
+Please replace alpha with beta only after the QA sign-off lands.
+alpha is repeated here for testing.</textarea>
+        </section>
+
+        <section>
+          <p class="eyebrow">Input</p>
+          <h2>Subject line</h2>
+          <input id="subject-line" type="text" value="alpha release checklist">
+        </section>
+
+        <section>
+          <p class="eyebrow">Contenteditable</p>
+          <h2>Rich text block</h2>
+          <div id="rich-editor" contenteditable="true">
+            <p>alpha can live inside a contenteditable block.</p>
+            <p>This second sentence repeats alpha for multi-target coverage.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

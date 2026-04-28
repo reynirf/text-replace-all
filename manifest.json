@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Text Replace All",
+  "version": "1.0.0",
+  "description": "Find and replace text in the focused field, picked areas, or every editable field on the current page.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Text Replace All",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

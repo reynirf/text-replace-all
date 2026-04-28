@@ -1,0 +1,15 @@
+{
+  "name": "text-replace-all",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension for scoped replace-all inside editable page content.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test ./tests/scoped-replace.test.mjs",
+    "smoke:test": "node ./scripts/smoke-test.mjs",
+    "package:extension": "./scripts/package-extension.sh"
+  },
+  "devDependencies": {
+    "playwright": "^1.54.0"
+  }
+}
